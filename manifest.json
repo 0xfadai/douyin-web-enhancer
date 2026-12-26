@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "抖音网页版增强助手（最高画质 + 评论IP筛选）",
+  "version": "1.0.0",
+  "description": "自动将抖音网页版所有视频切换为最高可用画质（4K/2K/1080P等），并在评论区提供按 IP 属地快捷筛选及仅显示主评论功能。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.douyin.com/*",
+    "https://douyin.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "抖音网页版增强助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.douyin.com/*",
+        "https://douyin.com/*"
+      ],
+      "js": [
+        "src/network-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.douyin.com/*",
+        "https://douyin.com/*"
+      ],
+      "js": [
+        "src/common.js",
+        "src/auto-quality.js",
+        "src/comment-filter.js",
+        "src/collector-panel.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

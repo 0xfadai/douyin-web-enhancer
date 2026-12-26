@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抖音网页版增强助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-wrap">
+        <span class="dot"></span>
+        <h1>抖音网页版增强助手</h1>
+      </div>
+      <span class="badge">v1.0</span>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">自动切换最高画质</div>
+          <div class="row-desc">自动跳过“智能”，选择当前视频支持的最高清晰度（4K / 2K / 1080P 等）</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoMaxQuality" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">画质切换轻提示</div>
+          <div class="row-desc">切到最高画质时在右上角短暂提示当前清晰度</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showQualityToast" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <div class="row-text">
+          <div class="row-title">评论区 IP 属地快捷筛选</div>
+          <div class="row-desc">在评论区顶部显示快捷筛选框，仅保留目标地区评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enableCommentFilter" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">显示右侧悬浮采集窗口</div>
+          <div class="row-desc">在页面右侧显示悬浮球，展开可查看采集的头像、IP、评论并一键跳转主页/导出CSV</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showFloatingButton" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">只显示主评论</div>
+          <div class="row-desc">隐藏二级回复与展开按钮，仅保留一级主评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="onlyMainComments" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row sub-row">
+        <div class="row-text">
+          <div class="row-title">筛选时自动补页加载</div>
+          <div class="row-desc">命中评论不足时自动安全下拉加载后续评论</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoLoadMore" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="autoload-grid">
+        <label class="num-field">
+          <span>单批最多补页</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadMaxRounds" min="1" max="50" step="1" />
+            <em>页</em>
+          </div>
+        </label>
+        <label class="num-field">
+          <span>命中即停止</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadTargetVisible" min="1" max="200" step="1" />
+            <em>条</em>
+          </div>
+        </label>
+        <label class="num-field">
+          <span>补页间隔</span>
+          <div class="num-input-wrap">
+            <input type="number" id="autoLoadIntervalSec" min="0.3" max="15" step="0.1" />
+            <em>秒</em>
+          </div>
+        </label>
+      </div>
+
+      <div class="region-block">
+        <div class="region-label">当前筛选地区（支持多选，留空为全部）</div>
+        <div class="region-input-row">
+          <input
+            type="text"
+            id="regionInput"
+            placeholder="输入地区，如：广东 浙江"
+          />
+          <button id="addRegionBtn" class="btn btn-primary">添加</button>
+          <button id="clearRegionBtn" class="btn">清空</button>
+        </div>
+        <div id="selectedTags" class="tags"></div>
+        <div class="quick-title">常用地区快选：</div>
+        <div id="quickRegions" class="chip-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="statusText">设置将自动同步到已打开的抖音页面</span>
+    </footer>
+  </div>
+
+  <script src="../src/common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
